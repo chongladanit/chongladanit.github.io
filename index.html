@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudo Birthday Invite --target Husband</title>
+    <style>
+        :root {
+            --primary-color: #00ff41;
+            --bg-color: #0d0208;
+            --text-color: #00ff41;
+            --font-mono: 'Courier New', Courier, monospace;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-mono);
+            overflow: hidden;
+            height: 100%;
+        }
+
+        /* Hiệu ứng Matrix Rain Background */
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            opacity: 0.15;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .terminal-window {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid var(--primary-color);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+        }
+
+        .terminal-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 25px;
+            background: var(--primary-color);
+            color: black;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            padding-left: 10px;
+            font-size: 12px;
+        }
+
+        h1 { font-size: 1.5rem; margin-top: 20px; }
+        .code-text { color: #fff; }
+        .highlight { color: #f0db4f; } /* Màu vàng JavaScript */
+        
+        #typewriter {
+            min-height: 120px;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .btn {
+            background: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 10px 20px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: var(--primary-color);
+            color: black;
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 20px;
+            background: var(--primary-color);
+            animation: blink 0.8s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrix-canvas"></canvas>
+
+    <div class="container">
+        <div class="terminal-window">
+            <div class="terminal-header">bash — invitation — 80x24</div>
+            
+            <h1>[ EXECUTE: BIRTHDAY_PARTY.sh ]</h1>
+            
+            <div id="typewriter"></div>
+            <span class="cursor"></span>
+
+            <div style="margin-top: 30px; border-top: 1px dashed #333; padding-top: 20px;">
+                <p>Bạn có chấp nhận yêu cầu này không?</p>
+                <button class="btn" onclick="alert('Access Granted! Hẹn gặp anh tại Nguyễn Huệ nhé <3')">./ACCEPT.sh</button>
+                <button class="btn" style="border-color: #ff3e3e; color: #ff3e3e;" onclick="alert('Error 403: Access Denied. Bạn không có quyền từ chối vợ!')">./REJECT.sh</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hiệu ứng Chữ chạy
+        const text = `> Đang khởi tạo sự kiện...
+> Đối tượng: CHỒNG YÊU (Dân IT Chính Hiệu)
+> Ngày: 20/04/2026
+> Địa điểm: Phố đi bộ Nguyễn Huệ, TP.HCM
+> Trạng thái: Đang chờ "Root User" xác nhận...
+> Thông điệp: Chúc mừng sinh nhật anh! Chúc anh code ít bug, lương nhiều số 0!`;
+
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("typewriter").innerHTML += text.charAt(i).replace(/\n/g, '<br>');
+                i++;
+                setTimeout(typeWriter, 40);
+            }
+        }
+
+        // Hiệu ứng Matrix Rain
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/{}[];:";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+
+        const rainDrops = Array.from({ length: columns }).fill(canvas.height);
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(13, 2, 8, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#00ff41';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+
+                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Khởi chạy
+        setInterval(drawMatrix, 30);
+        window.onload = typeWriter;
+    </script>
+</body>
+</html>
